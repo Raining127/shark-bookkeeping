@@ -1,0 +1,39 @@
+{
+  "name": "shark-bookkeeping",
+  "version": "1.0.0",
+  "description": "鲨鱼记账 - 本地桌面记账应用",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "electron:build": "vite build && electron-builder",
+    "electron:build:win": "vite build && electron-builder --win",
+    "electron:build:mac": "vite build && electron-builder --mac"
+  },
+  "dependencies": {
+    "antd": "^5",
+    "better-sqlite3": "^11",
+    "dayjs": "^1",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-router-dom": "^6",
+    "recharts": "^2",
+    "zustand": "^4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^3",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^4",
+    "electron": "^33",
+    "electron-builder": "^25",
+    "typescript": "^5",
+    "vite": "^5",
+    "vite-plugin-electron": "^0.28",
+    "vite-plugin-electron-renderer": "^0.14"
+  },
+  "keywords": ["bookkeeping", "finance", "electron", "react"],
+  "author": "",
+  "license": "MIT"
+}
