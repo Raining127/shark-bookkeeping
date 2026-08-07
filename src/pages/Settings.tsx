@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { Card, Button, Modal, Input, Select, message, Tag, Tabs, Empty, Popconfirm, Switch } from 'antd'
-import { PlusOutlined, EditOutlined, DeleteOutlined, ExclamationCircleOutlined, BulbOutlined } from '@ant-design/icons'
+import { Card, Button, Modal, Input, Select, message, Tag, Tabs, Empty, Popconfirm, Switch, theme } from 'antd'
+import { PlusOutlined, EditOutlined, DeleteOutlined, BulbOutlined } from '@ant-design/icons'
 import { db } from '../db'
 import { useAppStore } from '../store'
 import type { Category } from '../types'
@@ -41,6 +41,7 @@ export default function Settings() {
   const [catType, setCatType] = useState<'expense' | 'income'>('expense')
   const [activeTab, setActiveTab] = useState<'expense' | 'income'>('expense')
   const [saving, setSaving] = useState(false)
+  const { token } = theme.useToken()
 
   const expenseCategories = categories.filter(c => c.type === 'expense')
   const incomeCategories = categories.filter(c => c.type === 'income')
@@ -110,7 +111,7 @@ export default function Settings() {
               display: 'flex',
               alignItems: 'center',
               padding: '10px 0',
-              borderBottom: '1px solid #f0f0f0'
+              borderBottom: `1px solid ${token.colorBorderSecondary}`
             }}>
               <span style={{ fontSize: 24, marginRight: 12 }}>{cat.icon}</span>
               <span style={{ flex: 1, fontSize: 15 }}>{cat.name}</span>
@@ -151,7 +152,7 @@ export default function Settings() {
               display: 'flex',
               alignItems: 'center',
               padding: '10px 0',
-              borderBottom: '1px solid #f0f0f0'
+              borderBottom: `1px solid ${token.colorBorderSecondary}`
             }}>
               <span style={{ fontSize: 24, marginRight: 12 }}>{cat.icon}</span>
               <span style={{ flex: 1, fontSize: 15 }}>{cat.name}</span>

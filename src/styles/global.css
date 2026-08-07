@@ -192,6 +192,29 @@ body {
   color: #73d13d;
 }
 
+/* ========== 扫雷数字颜色（CSS 变量，适配深色模式） ========== */
+:root {
+  --mine-1: #1677ff;
+  --mine-2: #52c41a;
+  --mine-3: #f5222d;
+  --mine-4: #722ed1;
+  --mine-5: #fa8c16;
+  --mine-6: #13c2c2;
+  --mine-7: #434343;
+  --mine-8: #8c8c8c;
+}
+
+[data-theme="dark"] {
+  --mine-1: #4799ff;
+  --mine-2: #73d13d;
+  --mine-3: #ff7875;
+  --mine-4: #b37feb;
+  --mine-5: #ffc069;
+  --mine-6: #36cfc9;
+  --mine-7: #bfbfbf;
+  --mine-8: #d9d9d9;
+}
+
 /* ========== 扫雷游戏样式 ========== */
 .minesweeper-cell {
   display: inline-flex;
@@ -203,7 +226,6 @@ body {
   background: #c0c0c0;
   border: 2px solid;
   border-color: #fff #808080 #808080 #fff;
-  box-sizing: border-box;
   user-select: none;
   transition: background 0.05s;
 }
