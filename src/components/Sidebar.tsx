@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Layout, Menu } from 'antd'
+import { Layout, Menu, theme } from 'antd'
 import {
   HomeOutlined,
   PlusCircleOutlined,
@@ -21,6 +21,7 @@ const menuItems = [
 export default function Sidebar() {
   const navigate = useNavigate()
   const location = useLocation()
+  const { token } = theme.useToken()
 
   const selectedKey = '/' + location.pathname.split('/')[1] || '/home'
 
@@ -28,8 +29,8 @@ export default function Sidebar() {
     <Sider
       width={200}
       style={{
-        background: '#fff',
-        borderRight: '1px solid #f0f0f0',
+        background: token.colorBgContainer,
+        borderRight: `1px solid ${token.colorBorderSecondary}`,
         height: '100vh',
         position: 'sticky',
         top: 0,
@@ -41,10 +42,10 @@ export default function Sidebar() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        borderBottom: '1px solid #f0f0f0'
+        borderBottom: `1px solid ${token.colorBorderSecondary}`
       }}>
         <span style={{ fontSize: 28, marginRight: 8 }}>🦈</span>
-        <span style={{ fontSize: 18, fontWeight: 700, color: '#1677ff' }}>鲨鱼记账</span>
+        <span style={{ fontSize: 18, fontWeight: 700, color: token.colorPrimary }}>鲨鱼记账</span>
       </div>
       <Menu
         mode="inline"

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { Card, Button, Modal, Input, Select, message, Tag, Tabs, Empty, Popconfirm } from 'antd'
-import { PlusOutlined, EditOutlined, DeleteOutlined, ExclamationCircleOutlined } from '@ant-design/icons'
+import { Card, Button, Modal, Input, Select, message, Tag, Tabs, Empty, Popconfirm, Switch } from 'antd'
+import { PlusOutlined, EditOutlined, DeleteOutlined, ExclamationCircleOutlined, BulbOutlined } from '@ant-design/icons'
 import { db } from '../db'
 import { useAppStore } from '../store'
 import type { Category } from '../types'
@@ -31,6 +31,8 @@ const EMOJI_OPTIONS = [
 export default function Settings() {
   const categories = useAppStore(s => s.categories)
   const refreshAll = useAppStore(s => s.refreshAll)
+  const themeMode = useAppStore(s => s.themeMode)
+  const toggleTheme = useAppStore(s => s.toggleTheme)
 
   const [modalOpen, setModalOpen] = useState(false)
   const [editingCat, setEditingCat] = useState<Category | null>(null)
@@ -183,6 +185,21 @@ export default function Settings() {
 
       <Card title="分类管理" bordered={false} style={{ marginBottom: 24 }}>
         <Tabs activeKey={activeTab} onChange={k => setActiveTab(k as 'expense' | 'income')} items={tabItems} />
+      </Card>
+
+      <Card title="外观" bordered={false} style={{ marginBottom: 24 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <BulbOutlined style={{ fontSize: 18 }} />
+            <span>深色模式</span>
+          </div>
+          <Switch
+            checked={themeMode === 'dark'}
+            onChange={toggleTheme}
+            checkedChildren="🌙"
+            unCheckedChildren="☀️"
+          />
+        </div>
       </Card>
 
       <Card title="关于" bordered={false}>

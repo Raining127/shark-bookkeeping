@@ -3,6 +3,23 @@ import { db } from '../db'
 import type { Category, MonthlyStats, Transaction } from '../types'
 import dayjs from 'dayjs'
 
+// 初始化主题：优先读 localStorage，其次跟随系统，默认浅色
+const getInitialTheme = (): 'light' | 'dark' => {
+  const saved = localStorage.getItem('themeMode')
+  if (saved === 'dark' || saved === 'light') return saved
+  if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark'
+  return 'light'
+}
+
+// 应用主题到 DOM，供 CSS 选择器使用
+const applyTheme = (mode: 'light' | 'dark') => {
+  document.documentElement.setAttribute('data-theme', mode)
+  localStorage.setItem('themeMode', mode)
+}
+
+// 首次加载时立即应用（在 store 创建之前）
+applyTheme(getInitialTheme())
+
 interface AppStore {
   // 当前月份
   currentMonth: string
@@ -22,6 +39,10 @@ interface AppStore {
 
   // 刷新所有数据
   refreshAll: () => Promise<void>
+
+  // 主题
+  themeMode: 'light' | 'dark'
+  toggleTheme: () => void
 }
 
 export const useAppStore = create<AppStore>((set, get) => ({
@@ -62,5 +83,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
       db.getMonthlyStats(month)
     ])
     set({ categories, transactions, monthlyStats })
+  },
+
+  // 深色模式
+  themeMode: getInitialTheme(),
+  toggleTheme: () => {
+    const next = get().themeMode === 'light' ? 'dark' : 'light'
+    applyTheme(next)
+    set({ themeMode: next })
   }
 }))
