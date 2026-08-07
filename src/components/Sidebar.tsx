@@ -15,7 +15,8 @@ const menuItems = [
   { key: '/add', icon: <PlusCircleOutlined />, label: '记一笔' },
   { key: '/records', icon: <UnorderedListOutlined />, label: '账单记录' },
   { key: '/statistics', icon: <PieChartOutlined />, label: '统计分析' },
-  { key: '/settings', icon: <SettingOutlined />, label: '设置' }
+  { key: '/settings', icon: <SettingOutlined />, label: '设置' },
+  { key: '/minesweeper', icon: <span style={{ fontSize: 14 }}>💣</span>, label: '扫雷' }
 ]
 
 export default function Sidebar() {
